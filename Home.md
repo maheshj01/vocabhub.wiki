@@ -13,4 +13,6 @@ Welcome to the vocabhub wiki!
 5. Rename ```vocabsheet``` to ```backup```
 6. rename the newly added table(temptable) to ```vocabsheet```.
 
+Updated tables in order
 
+```vocabsheet>>backup>temptable```
