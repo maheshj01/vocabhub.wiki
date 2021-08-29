@@ -1,5 +1,13 @@
 Welcome to the vocabhub wiki!
 
+### debugging on the web
+
+run app on port 63133 for googleSignIn to work
+
+```
+flutter run -d chrome --web-port 63133 
+```
+
 
 1. Delete Table ```temptable```
 2. Import data from excel in newTable name it ```temptable```.
