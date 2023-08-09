@@ -30,28 +30,58 @@ Admin gets notified for all of the above along with
 
 
 
-### Debugging the app on the web
+### Running the app
 
-run app on port 63133 for googleSignIn to work
+The app currently uses Supabase, Firebase services and some custom variables. These variables and the api keys in this project are managed using [--dart-define](https://dartcode.org/docs/using-dart-define-in-flutter/) flags passed to the flutter run command.
 
+```sh
+flutter <command> --dart-define=SUPABASE_PROJECT_URL=<your project url here> --dart-define=SUPABASE_API_KEY=<your api key here> --dart-define=SUPABASE_REDIRECT_URL=<your redirect url here>  --dart-define=FIREBASE_VAPID_KEY=<vapid key from web push certificate in firebase> --dart-define=ADMIN_EMAIL=<youremail> --dart-define=FCM_SERVER_KEY=<Firebase server key>
 ```
-flutter run -d chrome --web-port 63133 
+
+command to run the app from the command line, or If you want to use the launch.json file to run the app, you can copy paste the below configuration to your `.vscode/launch.json` file and pass the keys from the Supabase settings.
+
+```json
+ {
+    "name": "Launch",
+    "request": "launch",
+    "type": "dart",
+    "program": "lib/main.dart",
+    "args": [
+        "--dart-define=SUPABASE_PROJECT_URL=<your project url here>",
+        "--dart-define=SUPABASE_API_KEY=<your api key here>",
+        "--dart-define=SUPABASE_REDIRECT_URL=<your redirect url here>",
+        "--dart-define=FIREBASE_VAPID_KEY=<vapid key from web push certificate in firebase>"
+        "--dart-define=ADMIN_EMAIL=<youremail>",
+        "--dart-define=FCM_SERVER_KEY=<Firebase server key>"
+    ]
+  }
 ```
 
-### Updating database(No longer required)
+_Run the project using the command_
 
-1. Delete Table ```temptable```
-2. Import data from excel in newTable name it ```temptable```.
-3. add a column id as primary key (uuid auto increment)
-4. Run these queries on the table
+```sh
+flutter run --dart-define=SUPABASE_PROJECT_URL=<your project url here> --dart-define=SUPABASE_API_KEY=<your api key here> --dart-define=SUPABASE_REDIRECT_URL=<your redirect url here>  --dart-define=FIREBASE_VAPID_KEY=<vapid key from web push certificate in firebase> --dart-define=ADMIN_EMAIL=<youremail> --dart-define=FCM_SERVER_KEY=<Firebase server key>
 ```
--- alter table "temptable" alter examples set data type text[] using regexp_split_to_array(examples, ';')
--- alter table "temptable" alter synonyms set data type text[] using regexp_split_to_array(synonyms, ',')
--- UPDATE temptable SET meaning = '' WHERE meaning IS NULL;
+
+#### Build the app
+
+```sh
+flutter build apk --dart-define=SUPABASE_PROJECT_URL=<your project url here> --dart-define=SUPABASE_API_KEY=<your api key here> --dart-define=SUPABASE_REDIRECT_URL=<your redirect url here>  --dart-define=FIREBASE_VAPID_KEY=<vapid key from web push certificate in firebase> --dart-define=ADMIN_EMAIL=<youremail> --dart-define=FCM_SERVER_KEY=<Firebase server key>
 ```
-5. Rename ```vocabsheet``` to ```backup```
-6. rename the newly added table(temptable) to ```vocabsheet```.
 
-Updated tables in order
+The apk will be generated in the `build/app/outputs/flutter-apk/app-release.apk` folder.
 
-```vocabsheet>>backup>temptable```
+
+#### Web
+
+run app on port 63133 required for googleSignIn to work on localhost
+
+```sh
+flutter run -d chrome --web-port 63133 --dart-define=SUPABASE_PROJECT_URL=<your project url here> --dart-define=SUPABASE_API_KEY=<your api key here> --dart-define=SUPABASE_REDIRECT_URL=<your redirect url here>  --dart-define=FIREBASE_VAPID_KEY=<vapid key from web push certificate in firebase>
+```
+
+#### Android/IOS
+
+```sh
+flutter run --dart-define=SUPABASE_PROJECT_URL=<your project url here> --dart-define=SUPABASE_API_KEY=<your api key here> --dart-define=SUPABASE_REDIRECT_URL=<your redirect url here>  --dart-define=FIREBASE_VAPID_KEY=<vapid key from web push certificate in firebase>
+```
