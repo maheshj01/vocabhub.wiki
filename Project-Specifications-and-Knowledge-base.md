@@ -36,23 +36,89 @@ The app currently uses Supabase, Firebase services and some custom variables. Th
 flutter <command> --dart-define=SUPABASE_PROJECT_URL=<your project url here> --dart-define=SUPABASE_API_KEY=<your api key here> --dart-define=SUPABASE_REDIRECT_URL=<your redirect url here>  --dart-define=FIREBASE_VAPID_KEY=<vapid key from web push certificate in firebase> --dart-define=ADMIN_EMAIL=<youremail> --dart-define=FCM_SERVER_KEY=<Firebase server key>
 ```
 
-command to run the app from the command line, or If you want to use the launch.json file to run the app, you can copy paste the below configuration to your `.vscode/launch.json` file and pass the keys from the Supabase settings.
+### Running the app from vscode
+
+If you want to use the launch.json file to run the app, you can copy paste the below configuration to your `.vscode/launch.json` file and pass the keys from the Supabase settings.
 
 ```json
- {
-    "name": "Launch",
-    "request": "launch",
-    "type": "dart",
-    "program": "lib/main.dart",
-    "args": [
-        "--dart-define=SUPABASE_PROJECT_URL=<your project url here>",
-        "--dart-define=SUPABASE_API_KEY=<your api key here>",
-        "--dart-define=SUPABASE_REDIRECT_URL=<your redirect url here>",
-        "--dart-define=FIREBASE_VAPID_KEY=<vapid key from web push certificate in firebase>"
-        "--dart-define=ADMIN_EMAIL=<youremail>",
-        "--dart-define=FCM_SERVER_KEY=<Firebase server key>"
+{
+    "configurations": [
+        {
+            "name": "Android debug",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "debug",
+            "program": "lib/main.dart",
+            "args": [
+                // "-v",
+                "> log.txt",
+                "--dart-define=SUPABASE_PROJECT_URL=",
+                "--dart-define=SUPABASE_API_KEY=",
+                "--dart-define=SUPABASE_REDIRECT_URL=",
+                "--dart-define=SUPABASE_SERVICE_ROLE=",
+                "--dart-define=FIREBASE_VAPID_KEY=",
+                "--dart-define=ADMIN_EMAIL=",
+                "--dart-define=FCM_SERVER_KEY="
+            ]
+        },
+        {
+            "name": "Web debug",
+            "type": "dart",
+            "request": "launch",
+            "program": "lib/main.dart",
+            "flutterMode": "debug",
+            "args": [
+                "-d",
+                "chrome",
+                "--web-port",
+                "63133",
+                "--dart-define=SUPABASE_PROJECT_URL=",
+                "--dart-define=SUPABASE_API_KEY=",
+                "--dart-define=SUPABASE_REDIRECT_URL=",
+                "--dart-define=SUPABASE_SERVICE_ROLE=",
+                "--dart-define=FIREBASE_VAPID_KEY=",
+                "--dart-define=ADMIN_EMAIL=",
+                "--dart-define=FCM_SERVER_KEY="
+            ]
+        },
+        {
+            "name": "Web release",
+            "type": "dart",
+            "request": "launch",
+            "program": "lib/main.dart",
+            "flutterMode": "release",
+            "args": [
+                "build",
+                "web",
+                "--release",
+                "--dart-define=SUPABASE_PROJECT_URL=",
+                "--dart-define=SUPABASE_API_KEY=",
+                "--dart-define=SUPABASE_REDIRECT_URL=",
+                "--dart-define=SUPABASE_SERVICE_ROLE=",
+                "--dart-define=FIREBASE_VAPID_KEY=",
+                "--dart-define=ADMIN_EMAIL=",
+                "--dart-define=FCM_SERVER_KEY="
+            ]
+        },
+        {
+            "name": "Android release",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release",
+            "program": "lib/main.dart",
+            "args": [
+               "--dart-define=SUPABASE_PROJECT_URL=",
+                "--dart-define=SUPABASE_API_KEY=",
+                "--dart-define=SUPABASE_REDIRECT_URL=",
+                "--dart-define=SUPABASE_SERVICE_ROLE=",
+                "--dart-define=FIREBASE_VAPID_KEY=",
+                "--dart-define=ADMIN_EMAIL=",
+                "--dart-define=FCM_SERVER_KEY="
+                "echo > CHANGELOG.md"
+            ]
+        },
     ]
-  }
+}
 ```
 
 _Run the project using the command_
@@ -60,15 +126,6 @@ _Run the project using the command_
 ```sh
 flutter run --dart-define=SUPABASE_PROJECT_URL=<your project url here> --dart-define=SUPABASE_API_KEY=<your api key here> --dart-define=SUPABASE_REDIRECT_URL=<your redirect url here>  --dart-define=FIREBASE_VAPID_KEY=<vapid key from web push certificate in firebase> --dart-define=ADMIN_EMAIL=<youremail> --dart-define=FCM_SERVER_KEY=<Firebase server key>
 ```
-
-#### Build the app
-
-```sh
-flutter build apk --dart-define=SUPABASE_PROJECT_URL=<your project url here> --dart-define=SUPABASE_API_KEY=<your api key here> --dart-define=SUPABASE_REDIRECT_URL=<your redirect url here>  --dart-define=FIREBASE_VAPID_KEY=<vapid key from web push certificate in firebase> --dart-define=ADMIN_EMAIL=<youremail> --dart-define=FCM_SERVER_KEY=<Firebase server key>
-```
-
-The apk will be generated in the `build/app/outputs/flutter-apk/app-release.apk` folder.
-
 
 #### Web
 
@@ -83,3 +140,19 @@ flutter run -d chrome --web-port 63133 --dart-define=SUPABASE_PROJECT_URL=<your 
 ```sh
 flutter run --dart-define=SUPABASE_PROJECT_URL=<your project url here> --dart-define=SUPABASE_API_KEY=<your api key here> --dart-define=SUPABASE_REDIRECT_URL=<your redirect url here>  --dart-define=FIREBASE_VAPID_KEY=<vapid key from web push certificate in firebase>
 ```
+
+
+#### Build the app
+
+```sh
+flutter build apk --dart-define=SUPABASE_PROJECT_URL=<your project url here> --dart-define=SUPABASE_API_KEY=<your api key here> --dart-define=SUPABASE_REDIRECT_URL=<your redirect url here>  --dart-define=FIREBASE_VAPID_KEY=<vapid key from web push certificate in firebase> --dart-define=ADMIN_EMAIL=<youremail> --dart-define=FCM_SERVER_KEY=<Firebase server key>
+```
+
+The apk will be generated in the `build/app/outputs/flutter-apk/app-release.apk` folder.
+
+
+### Running Integration test
+
+flutter drive \
+  --driver=test_driver/integration_test.dart \
+  --target=integration_test/app_test.dart --dart-define=SUPABASE_PROJECT_URL= --dart-define=SUPABASE_API_KEY= --dart-define=SUPABASE_REDIRECT_URL= --dart-define=SUPABASE_SERVICE_ROLE= --dart-define=FIREBASE_VAPID_KEY=
