@@ -28,8 +28,6 @@ Admin gets notified for all of the above along with
 1. When someone reports a bug 
 2. When someone makes contribution on the platform.
 
-
-
 ### Running the app
 
 The app currently uses Supabase, Firebase services and some custom variables. These variables and the api keys in this project are managed using [--dart-define](https://dartcode.org/docs/using-dart-define-in-flutter/) flags passed to the flutter run command.
